@@ -1,0 +1,2 @@
+$d = (Invoke-RestMethod -Method Post -Uri https://localhost:5443/sesiones -ContentType 'application/json' -Body '{"usuario":"DuglasUtec","clave":"utec123"}').token
+try { Invoke-WebRequest -UseBasicParsing -Method Post -Uri https://localhost:5443/notas -Headers @{Authorization="Bearer $d"} -ContentType 'application/json' -Body '{"titulo":' } catch { "HTTP $([int]$_.Exception.Response.StatusCode)"; (New-Object IO.StreamReader($_.Exception.Response.GetResponseStream())).ReadToEnd().Substring(0, 600) }

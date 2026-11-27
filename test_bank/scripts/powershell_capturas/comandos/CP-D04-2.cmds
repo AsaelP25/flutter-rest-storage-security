@@ -1,0 +1,4 @@
+# La API se reinició después de la ventana anterior
+$d = (Invoke-RestMethod -Method Post -Uri https://localhost:5443/sesiones -ContentType 'application/json' -Body '{"usuario":"DuglasUtec","clave":"utec123"}').token
+Invoke-RestMethod -Uri https://localhost:5443/notas -Headers @{Authorization="Bearer $d"} | Format-Table id, titulo -AutoSize
+Invoke-RestMethod -Method Post -Uri https://localhost:5443/notas -Headers @{Authorization="Bearer $d"} -ContentType 'application/json' -Body '{"titulo":"Despues del reinicio","texto":"Otra nota distinta"}' | Format-List

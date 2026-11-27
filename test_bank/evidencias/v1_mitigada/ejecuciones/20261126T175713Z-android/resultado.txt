@@ -1,0 +1,2 @@
+Recorrido aprobado en localhost:5587
+Inicio con Ana, copia local, reapertura sin conexión a la API, cierre, reinicio sin sesión, cuaderno de Luis y lista local vacía.

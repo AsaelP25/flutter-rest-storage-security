@@ -1,0 +1,28 @@
+:root { color: #183332; background: #f4f6f0; font: 16px/1.5 system-ui, sans-serif; }
+* { box-sizing: border-box; }
+main { max-width: 1100px; margin: auto; padding: 40px 24px; }
+header { background: #163a46; color: white; border-radius: 16px; padding: 26px; display: flex; flex-wrap: wrap; justify-content: space-between; align-items: end; gap: 16px; border-bottom: 1px solid #bdcec7; padding-bottom: 20px; }
+.proyecto { margin: 0; color: #bde1e6; font-weight: 650; }
+h1 { margin: 4px 0 0; font-size: clamp(1.7rem, 4vw, 2.5rem); line-height: 1.15; }
+button, select { font: inherit; padding: 8px 14px; border-radius: 8px; }
+button { background: #216674; color: white; border: 0; cursor: pointer; }
+button:disabled { opacity: .45; cursor: default; }
+.resumen { display: grid; grid-template-columns: repeat(auto-fit, minmax(220px,1fr)); gap: 12px; margin: 24px 0; }
+.resumen div { background: white; border: 1px solid #cedbdc; border-top: 4px solid #39808a; border-radius: 12px; padding: 16px 20px; }
+strong { display: block; font-size: 1.65rem; }
+.filtro { display: flex; flex-wrap: wrap; gap: 10px; align-items: center; margin-bottom: 16px; }
+select { background: white; color: inherit; border: 1px solid #99aea5; }
+.tabla { overflow-x: auto; }
+table { width: 100%; border-collapse: collapse; background: white; }
+th, td { text-align: left; padding: 11px 14px; border-bottom: 1px solid #d8e2dc; vertical-align: top; }
+thead { background: #eaf0eb; }
+th:first-child, td:first-child { white-space: nowrap; }
+@media print {
+  :root, table { background: white; color: black; }
+  main { padding: 0; }
+  header, .proyecto { background: white; color: black; }
+  button, .filtro { display: none; }
+  .tabla { overflow: visible; }
+  tbody tr[hidden] { display: table-row; }
+  tr { break-inside: avoid; }
+}

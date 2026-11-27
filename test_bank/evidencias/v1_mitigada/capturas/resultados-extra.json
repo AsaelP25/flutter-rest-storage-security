@@ -1,0 +1,79 @@
+[
+ {
+  "id": "CP-A07",
+  "user": "DuglasUtec / Estudiante",
+  "red": "En línea",
+  "pasos": "Ingresar \"  duglasutec  \" / utec123",
+  "esperado": "Ingresa como DuglasUtec",
+  "obtenido": "Ingresó: \"Cuaderno de DuglasUtec\"",
+  "http": 200,
+  "estado": "Aprobado",
+  "img": "CP-A07.png"
+ },
+ {
+  "id": "CP-B08",
+  "user": "DuglasUtec / Estudiante",
+  "red": "Local",
+  "pasos": "Guardar copia → editar en línea → abrir Guardadas",
+  "esperado": "La copia mantiene el texto anterior hasta volver a guardarla",
+  "obtenido": "La copia conserva \"Llevar el prototipo y la bitácora de pruebas.\" (verificado en la captura)",
+  "http": "200",
+  "estado": "Aprobado",
+  "img": "CP-B08.png"
+ },
+ {
+  "id": "CP-D03",
+  "user": "DuglasUtec / Estudiante",
+  "red": "API reiniciada",
+  "pasos": "Crear y guardar \"Prueba D03\" → reiniciar API → Guardadas",
+  "esperado": "Copia legible aunque la nota ya no exista en la API",
+  "obtenido": "Copia visible; en la API: no",
+  "http": "—",
+  "estado": "Aprobado",
+  "img": "CP-D03.png"
+ },
+ {
+  "id": "CP-B04",
+  "user": "DuglasUtec / Estudiante",
+  "red": "API detenida",
+  "pasos": "Detener API → Nueva nota → Crear nota",
+  "esperado": "Mensaje de error; la nota no aparece",
+  "obtenido": "Mensaje mostrado; ERR_CONNECTION_REFUSED",
+  "http": "Sin respuesta",
+  "estado": "Aprobado",
+  "img": "CP-B04.png"
+ },
+ {
+  "id": "CP-C09",
+  "user": "DuglasUtec / Estudiante",
+  "red": "En línea",
+  "pasos": "Iniciar sesión → adelantar el reloj del navegador 1 h",
+  "esperado": "Cierre inmediato en el cliente",
+  "obtenido": "\"Tu sesión venció. Ingresa nuevamente.\"",
+  "http": "—",
+  "estado": "Aprobado",
+  "img": "CP-C09.png"
+ },
+ {
+  "id": "CP-D05",
+  "user": "DuglasUtec (dos pestañas)",
+  "red": "En línea",
+  "pasos": "Editar la nota 1 en dos pestañas → guardar A y luego B",
+  "esperado": "Gana la última; sin error de conflicto",
+  "obtenido": "Texto final en la API: \"Edición desde la pestaña B.\"",
+  "http": "200 / 200",
+  "estado": "Aprobado",
+  "img": "CP-D05.png"
+ },
+ {
+  "id": "CP-D04",
+  "user": "DuglasUtec / Estudiante",
+  "red": "API reiniciada",
+  "pasos": "Crear nota (id 4) → reiniciar API → crear otra nota",
+  "esperado": "El contador de IDs vuelve a empezar",
+  "obtenido": "La nota nueva recibe otra vez el id 4",
+  "http": "201 / 201",
+  "estado": "Aprobado",
+  "img": "CP-D04-1.png"
+ }
+]

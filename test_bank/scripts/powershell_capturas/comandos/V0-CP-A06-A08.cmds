@@ -1,0 +1,3 @@
+﻿Set-Alias adb C:\Users\JahirPC\Android\platform-tools\adb.exe; $pkg = 'sv.edu.grupo3.notas_privadas_v0'
+adb shell dumpsys package $pkg | Select-String 'pkgFlags=|versionName='
+adb shell "run-as $pkg sh -c 'ls -la code_cache; cat code_cache/ultima_respuesta.json'"

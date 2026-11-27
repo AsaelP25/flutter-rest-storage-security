@@ -1,0 +1,40 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Evidencias de Notas Privadas</title>
+  <link rel="stylesheet" href="/evidencia.css">
+  <script src="/evidencia.js" defer></script>
+</head>
+<body>
+  <main>
+    <header>
+      <div><p class="proyecto">Notas Privadas</p><h1>Evidencias de la investigación</h1></div>
+      <button id="imprimir" type="button" disabled>Imprimir o guardar en PDF</button>
+    </header>
+    <p id="fuente" role="status">Cargando la bitácora…</p>
+    <section id="resultado" hidden>
+      <div class="resumen">
+        <div><strong id="casos"></strong>Casos originales en el último CSV</div>
+        <div><strong id="extras"></strong>Controles adicionales en el último CSV</div>
+        <div><strong id="observaciones"></strong>Comprobaciones satisfactorias del último CSV</div>
+      </div>
+      <label class="filtro">Mostrar
+        <select id="filtro">
+          <option value="">Todos los casos</option>
+          <option value="medido">Con medición HTTP</option>
+          <option value="registrado">Con evidencia en la bitácora</option>
+          <option value="pendiente">Pendientes</option>
+        </select>
+      </label>
+      <div class="tabla">
+        <table>
+          <thead><tr><th>Caso</th><th>Qué se evalúa</th><th>Criterio o evidencia</th><th>V₀</th><th>V₁</th></tr></thead>
+          <tbody id="filas"></tbody>
+        </table>
+      </div>
+    </section>
+  </main>
+</body>
+</html>

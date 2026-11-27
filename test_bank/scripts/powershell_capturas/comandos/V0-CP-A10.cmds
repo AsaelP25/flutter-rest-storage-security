@@ -1,0 +1,4 @@
+﻿Set-Alias adb C:\Users\JahirPC\Android\platform-tools\adb.exe; $pkg = 'sv.edu.grupo3.notas_privadas_v0'
+adb shell "run-as $pkg sh -c 'strings databases/notas.db | grep Preguntar'"
+adb shell "run-as $pkg sh -c 'off=`$(grep -boa Preguntar databases/notas.db | head -1 | cut -d: -f1); echo posicion=`$off; printf ALTERADO! | dd of=databases/notas.db bs=1 seek=`$off conv=notrunc'"
+adb shell "run-as $pkg sh -c 'strings databases/notas.db | grep ALTERADO'"

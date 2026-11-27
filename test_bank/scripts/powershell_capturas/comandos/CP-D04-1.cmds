@@ -1,0 +1,2 @@
+$d = (Invoke-RestMethod -Method Post -Uri https://localhost:5443/sesiones -ContentType 'application/json' -Body '{"usuario":"DuglasUtec","clave":"utec123"}').token
+Invoke-RestMethod -Method Post -Uri https://localhost:5443/notas -Headers @{Authorization="Bearer $d"} -ContentType 'application/json' -Body '{"titulo":"Antes del reinicio","texto":"Primera nota creada"}' | Format-List

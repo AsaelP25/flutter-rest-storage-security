@@ -1,0 +1,3 @@
+﻿Set-Alias adb C:\Users\JahirPC\Android\platform-tools\adb.exe; $pkg = 'sv.edu.grupo3.notas_privadas_v0'
+adb logcat -d | Select-String -Pattern 'eyJ|utec123|Bearer|Reuni' | Where-Object { $_.Line -notmatch ' adbd ' } | Measure-Object | Select-Object Count
+adb logcat -d | Select-String 'V0 login|V0 HTTP' | Select-Object -First 3 | ForEach-Object { $_.Line.Substring(0, [Math]::Min(250, $_.Line.Length)) }

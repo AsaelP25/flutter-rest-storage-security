@@ -1,0 +1,6 @@
+Set-Alias adb C:\Users\JahirPC\Android\platform-tools\adb.exe; $pkg = 'sv.edu.grupo3.notas_privadas_v0'
+Get-ChildItem Cert:\CurrentUser\My | Where-Object Subject -eq 'CN=localhost-no-confiable' | Format-List Subject, Issuer, Thumbprint
+try { Invoke-WebRequest -UseBasicParsing -Uri https://localhost:5443/notas } catch { $_.Exception.Message }
+adb logcat -d | Select-String 'V0 respuesta' | Select-Object -Last 2 | ForEach-Object { $_.Line.Substring(0, [Math]::Min(170, $_.Line.Length)) }
+adb uninstall $pkg
+adb reverse --remove-all

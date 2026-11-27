@@ -1,0 +1,4 @@
+﻿Set-Alias adb C:\Users\JahirPC\Android\platform-tools\adb.exe; $pkg = 'sv.edu.grupo3.notas_privadas_v0'
+adb shell "run-as $pkg sh -c 'head -c 16 databases/notas.db | od -c | head -1'"
+adb shell "run-as $pkg sh -c 'echo texto_nota=`$(grep -c Reuni databases/notas.db) cabecera_sqlite=`$(grep -c SQLite databases/notas.db)'"
+adb shell "run-as $pkg sh -c 'strings databases/notas.db | grep -e Reuni -e Preguntar'"
